@@ -120,9 +120,8 @@ func ParseTotalDependents(doc string, repo string) (int, error) {
 	if err != nil {
 		return 0, fmt.Errorf("failed to parse HTML: %w", err)
 	}
-	selector, err := cascadia.Compile(
-		fmt.Sprintf(`a[href*="/%s/network/dependents?dependent_type=REPOSITORY"]`, repo),
-	)
+	// GitHub redirects a moved repository, and the links on that page carry its new name.
+	selector, err := cascadia.Compile(`a[href*="/network/dependents?dependent_type=REPOSITORY"]`)
 	if err != nil {
 		return 0, fmt.Errorf("failed to compile selector: %w", err)
 	}
