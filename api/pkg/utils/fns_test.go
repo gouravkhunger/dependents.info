@@ -357,6 +357,26 @@ func TestParseDependentNodes_BrokenFirstCardKeepsLaterSameOwner(t *testing.T) {
 	}
 }
 
+func TestParseTotalDependents_MovedRepository(t *testing.T) {
+	html := `
+		<div role="status" class="table-list-header-toggle states flex-auto pl-0">
+			<a class="btn-link selected" href="/new-owner/new-repo/network/dependents?dependent_type=REPOSITORY">
+				1,364 Repositories
+			</a>
+			<a class="btn-link " href="/new-owner/new-repo/network/dependents?dependent_type=PACKAGE">
+				709 Packages
+			</a>
+		</div>
+	`
+	got, err := ParseTotalDependents(html, "owner/repo")
+	if err != nil {
+		t.Fatalf("ParseTotalDependents returned error: %v", err)
+	}
+	if want := 1364; got != want {
+		t.Errorf("ParseTotalDependents() = %d, want %d", got, want)
+	}
+}
+
 func TestParseTotalDependents(t *testing.T) {
 	html := `
 		<div role="status" class="table-list-header-toggle states flex-auto pl-0">
